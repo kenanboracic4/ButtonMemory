@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px;
+        }
+        button{
+            margin:20px;
+            padding: 10px;
+            border: none;
+            background-color: aqua;
+            color: white;
+            font-size: 1rem;
+        }
+    </style>  
+</head>
+<body>
+    <button id="krugBtn"> Crtaj Krug</button>
+    <button id="pravougaonikBtn"> Crtaj Pravougaonik</button>
+
+    <canvas id="myCanvas" width="500" height="500" style="border:1px solid #000000;"></canvas>
+
+    <script>
+        let krugovi = []
+        let praovugaonici= []
+        let canvas = document.getElementById("myCanvas");
+        let ctx = canvas.getContext("2d");
+
+        let krugBtn = document.getElementById("krugBtn");
+        let pravougaonikBtn = document.getElementById("pravougaonikBtn");
+
+        function randomX(){
+            return Math.random()*(canvas.width - 150);
+        }
+        function randomY(){
+            return Math.random()*(canvas.width - 150);
+        }
+        function dodajUkrugove(){
+            let krug={
+                x:randomX(),
+                y:randomY(),
+                r:30
+            }
+            krugovi.push(krug);
+        }
+        function crtajKrug(){
+            ctx.beginPath();
+            ctx.arc(randomX(), randomY(), 30, 0, 2 * Math.PI);
+            ctx.fillStyle = "aqua";
+            ctx.fill();
+            ctx.stroke();
+        }
+        krugBtn.addEventListener("click",function(){
+            crtajKrug()
+            dodajUkrugove();
+        })
+        console.log(krugovi)
+        function crtajPravougaonik(){
+            ctx.fillStyle = "red";
+            ctx.fillRect(randomX(),randomY(), 100,50);
+            ctx.stroke()
+        }
+     pravougaonikBtn.addEventListener("click",function(){
+        crtajPravougaonik();
+        
+        crtajPravougaonik();
+        crtajPravougaonik();
+     })
+
+     canvas.addEventListener("click",function(event){
+        let x = event.offsetX;
+        let y=event.offsetY;
+
+        console.log(`Kliknuli ste na ${x} i ${y}`)
+      
+     })
+     console.log(krugovi)
+     
+    </script>
+
+</body>
+</html>

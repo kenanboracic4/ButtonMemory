@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+        }
+        *{
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1> CRTANJE CANVAS</h1>
+    
+    <input id="unos" type="number" min="1" placeholder="Unesite broj crtanja: ">
+
+    <div class="odabir">
+        
+    <select name="" id="predmeti">
+        <option value="krug">krug</option>
+        <option value="pravougaonik">pravougaonik</option>
+        <option value="trougao">trougao</option>
+    </select>
+    <select name="" id="boja">
+        <option value="blue">plava</option>
+        <option value="yellow">zuta</option>
+    </select>
+    <button onclick="crtaj()"> Crtaj </button>
+</div>
+
+   
+
+<canvas id="myCanvas" width="500" height="500" style="border:1px solid #000000;"></canvas>
+
+<script>
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+    
+   let predmeti = document.getElementById("predmeti")
+    let boja = document.getElementById("boja")
+    function crtajKrug(){
+        let randomX = Math.random() * 500;
+        let randomY = Math.random() * 500;
+
+        ctx.beginPath();
+        ctx.arc(randomX, randomY, 40, 0, 2 * Math.PI);
+        ctx.fillStyle = boja.value;
+        ctx.fill();
+        ctx.stroke();
+
+
+    }
+    function crtajPravougaonik(){
+        let randomX = Math.random() * 500;
+        let randomY = Math.random() * 500;
+        ctx.rect(randomX,randomY, 150,100);
+        ctx.fillStyle = boja.value;
+        ctx.fillRect(randomX,randomY, 150,100);
+        ctx.stroke();
+    }
+    function crtajTrougao(){
+        let randomX1 = Math.random() * 500;
+        let randomX2 = Math.random() * 500;
+        let randomX3 = Math.random() * 500;
+        let randomY1 = Math.random() * 500;
+        let randomY2 = Math.random() * 500;
+        let randomY3 = Math.random() * 500;
+        
+        ctx.beginPath();
+        ctx.moveTo(randomX1,randomY1);
+        ctx.lineTo(randomX2,randomY2);
+        ctx.lineTo(randomY3,randomY3);
+        ctx.lineTo(randomX1,randomY1);
+        ctx.fillStyle = boja.value;
+        ctx.fill();
+        ctx.stroke();
+    }
+    function crtaj(){
+    for(let i=0;i < unos.value ; i++){
+        if(predmeti.value == "krug"){
+            crtajKrug()
+        }
+        else if(predmeti.value == "pravougaonik"){
+                crtajPravougaonik()
+        }
+        else if(predmeti.value == "trougao"){{
+            crtajTrougao()
+        }
+    }
+    }}
+    
+    
+    
+</script>
+</body>
+</html>

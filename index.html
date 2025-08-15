@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: #f2f2f2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap:10px;
+        }
+        #myCanvas{
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    
+    <h2> PAINT </h2>
+    <select name="" id="odabir">
+        <option value="red">crvena</option>
+        <option value="blue">plava</option>
+    </select>
+    <canvas id="myCanvas" width="800" height="600" style="border:1px solid #000000;">
+    </canvas>
+
+    <script>
+        let canvas = document.getElementById("myCanvas");
+let ctx = canvas.getContext("2d");
+
+let isDrawing = false;
+let startX, startY;
+
+canvas.addEventListener("mousedown", function(event) {
+    // Postavi početnu tačku
+    startX = event.offsetX;
+    startY = event.offsetY;
+    isDrawing = true;
+});
+
+canvas.addEventListener("mousemove", function(event) {
+    if (isDrawing) {
+        // Očisti kanvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Nacrtaj privremenu liniju od početne tačke do trenutne pozicije miša
+        let currentX = event.offsetX;
+        let currentY = event.offsetY;
+
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(currentX, currentY);
+        ctx.stroke();
+    }
+});
+
+canvas.addEventListener("mouseup", function(event) {
+    if (isDrawing) {
+        // Fiksiraj liniju
+        let endX = event.offsetX;
+        let endY = event.offsetY;
+
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+
+        // Zaustavi crtanje
+        isDrawing = false;
+    }
+});
+
+    </script>
+</body>
+</html>
